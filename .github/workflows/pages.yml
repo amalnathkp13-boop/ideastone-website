@@ -32,7 +32,11 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run build
       - run: npm test
+      # Headless Chromium renders each page to HTML so crawlers that skip JavaScript see the content.
+      - run: npx playwright install --with-deps chromium
       - run: node scripts/build-static.mjs
+        env:
+          PRERENDER: "true"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

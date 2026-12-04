@@ -18,6 +18,7 @@ import { useSiteMotion } from "./site-motion";
 import SoftwareDemo, { VoicePreview } from "./SoftwareDemo";
 import CapabilityShowcase, { CapabilityMosaic } from "./CapabilityShowcase";
 import { routes } from "../lib/routes.mjs";
+import { faqsForPath } from "../lib/faqs.mjs";
 const Arrow = () => <span aria-hidden="true">↗</span>;
 function Icon({ name }) {
   const shapes = {
@@ -459,6 +460,42 @@ function Approach() {
     </section>
   );
 }
+function FaqSection({ path }) {
+  const faqs = faqsForPath(path);
+  if (!faqs) return null;
+  return (
+    <section className="section approach-section faq-section" id="faq">
+      <div className="container">
+        <div className="approach-intro">
+          <span className="eyebrow">
+            <span className="orange-diamond" />
+            FREQUENTLY ASKED QUESTIONS
+          </span>
+          <h2>
+            Questions,
+            <br />
+            <em>answered.</em>
+          </h2>
+          <p>
+            Quick answers about what we do and how we work. Can’t find yours?
+            Ask us directly.
+          </p>
+        </div>
+        <div className="process-list">
+          {faqs.map(({ q, a }) => (
+            <details className="process-step faq-item" key={q}>
+              <summary>
+                <h3>{q}</h3>
+                <span className="process-plus" aria-hidden="true" />
+              </summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 function InnovationSection() {
   return (
     <section className="section innovation-section">
@@ -753,6 +790,7 @@ function App() {
         <IndustriesSection enquire={enquire} />
         <Approach />
         <InnovationSection />
+        <FaqSection path="/" />
         <ContactSection context={context} />
       </>
     );
@@ -841,6 +879,7 @@ function App() {
             )}
           </div>
         </section>
+        <FaqSection path={"/solutions/" + service.slug} />
         <ContactSection context={context} />
       </>
     );
@@ -1081,6 +1120,7 @@ function App() {
           description="No long questionnaires. No registration. Just tell us a little about yourself and what you need."
         />
         <ContactSection context={context} />
+        <FaqSection path="/contact" />
       </>
     );
   } else if (path === "/privacy") {

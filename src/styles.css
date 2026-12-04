@@ -3375,3 +3375,38 @@ select:focus {
 .hero-copy {
   margin-top: 0;
 }
+/* FAQ (answer-engine friendly: answers are in the HTML, not loaded on click) */
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 22px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item summary h3 {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+.faq-item .process-plus::before {
+  content: "+";
+}
+.faq-item[open] .process-plus::before {
+  content: "−";
+}
+.faq-item[open] summary h3 {
+  color: var(--blue);
+}
+.faq-item summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+.faq-item p {
+  padding: 0 40px 24px 0;
+  font-size: 13px;
+}
