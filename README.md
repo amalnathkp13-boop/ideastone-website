@@ -1,8 +1,8 @@
 # Ideastone Technologies corporate website
 
-A local review build from the supplied corporate website brief. It uses the supplied company logo, public email `info@ideastone.in` and phone `+91 73396 76107`.
+A corporate website built from the supplied brief. It uses the supplied company logo, public email `info@ideastone.in` and phone `+91 73396 76107`.
 
-The repository contains the website source. The review preview runs locally. See the hosting and deployment section for production setup.
+The live static site is served at `https://www.ideastone.in/` from the GitHub Pages build in Amal's fork. This repository also retains an optional Node server for local review or separate backend hosting.
 
 ## Run locally
 
@@ -32,7 +32,13 @@ Copy `.env.example` to `.env` when configuring a private environment. Keep `.env
 - The AI voice service page has a separate scroll demonstration for the call, booking and summary. Visitors can play, pause, skip or choose a step. Reduced-motion users see static capability diagrams and can navigate the voice demonstration by step. Supporting browsers crossfade same-origin page navigation.
 - The 3D printing service has a quote form with guidance on dimensions, use, materials, quantity and lead time.
 - Self-hosted Manrope fonts; no remote image/font requests at runtime.
-- Review pages are `noindex`. Server-rendered page-specific title and description, organization structured data, configured canonical URLs, and an opt-in production sitemap are included. Main page content is rendered by React in the browser; a no-JavaScript contact alternative is included.
+- Local review builds are `noindex`. The GitHub Pages production build is indexable and includes a sitemap, page-specific titles and descriptions, canonical URLs, Open Graph metadata, factual structured data and pre-rendered page content that React hydrates in the browser. A no-JavaScript contact alternative is included.
+
+## Search visibility
+
+The production static build renders the actual React page content into every route's HTML, so crawlers and visitors can read service descriptions and follow links without waiting for JavaScript. It also includes Organization, WebSite, WebPage, BreadcrumbList and service-page Service markup. The markup uses the same public facts and service descriptions displayed on the pages; it does not claim certifications, reviews, office locations or guaranteed AI outcomes.
+
+Run the production check with `APP_ORIGIN=https://www.ideastone.in PUBLIC_INDEXING=true VITE_FORM_ENDPOINT=https://formsubmit.co/ajax/info@ideastone.in npm run build:static && npm run check:seo`. The check verifies all 24 route files, canonical URLs, crawlable headings and service links, structured data, the sitemap and robots rules. Indexing and AI citations still depend on search engines discovering and selecting the pages. Submit the live sitemap in Google Search Console and Bing Webmaster Tools after the fork deploys this change.
 
 ## Enquiry reliability
 
@@ -89,7 +95,7 @@ Production startup requires an HTTPS `APP_ORIGIN`, `SMTP_HOST`, `EMAIL_FROM` and
 
 ## Hosting and deployment
 
-This is a **Node application with a persistent volume**, not a GitHub Pages-only site. Publishing source to GitHub will not make the enquiry backend work on static hosting.
+The live GitHub Pages build is static. Its enquiry form sends through FormSubmit when `VITE_FORM_ENDPOINT` is configured; GitHub Pages does not run the Node/SQLite enquiry backend. The Node deployment steps below apply only if that backend is hosted separately.
 
 1. Review/approve services, product wording and the privacy policy. Add genuine team/case-study evidence when supplied; no fake proof has been added.
 2. Choose a Node 24 host with persistent disk and a single application instance. Set `DATA_DIR` to the private volume. For horizontal scaling, migrate the store/rate limits/outbox to a shared database and a claimed-job worker.

@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { industries, steps } from "./content";
 import {
   services,
@@ -586,7 +586,7 @@ function App() {
   const [context, setContext] = useState(defaultContext);
   const [menu, setMenu] = useState(false),
     [privacy, setPrivacy] = useState(false),
-    [measurement, setMeasurementState] = useState(getMeasurementChoice);
+    [measurement, setMeasurementState] = useState("unknown");
   const dialog = useRef(null),
     returnFocus = useRef(null);
   useEffect(() => {
@@ -629,6 +629,7 @@ function App() {
   useSiteMotion(path);
   useEffect(() => {
     const refreshChoice = () => setMeasurementState(getMeasurementChoice());
+    refreshChoice();
     window.addEventListener("focus", refreshChoice);
     window.addEventListener("pageshow", refreshChoice);
     return () => {
@@ -773,6 +774,42 @@ function App() {
           description="Explore business software, AI development, firmware for devices, 3D printing and checkout hardware."
         />
         <ServicesSection full />
+        <section className="section" aria-labelledby="solutions-questions">
+          <div className="container">
+            <div className="section-heading">
+              <div>
+                <span className="eyebrow">COMMON QUESTIONS</span>
+                <h2 id="solutions-questions">Where can we help?</h2>
+              </div>
+            </div>
+            <div className="values-grid">
+              <article>
+                <h3>What business software can Ideastone build?</h3>
+                <p>
+                  We work on ERP, CRM, custom software and web applications. We
+                  start by mapping your workflow and the information your team
+                  needs to connect.
+                </p>
+              </article>
+              <article>
+                <h3>How can AI reduce repetitive work?</h3>
+                <p>
+                  We can assess tasks such as classifying requests, extracting
+                  information and routing work. The design includes human review
+                  for decisions and exceptions that need it.
+                </p>
+              </article>
+              <article>
+                <h3>Can you help with devices and physical parts?</h3>
+                <p>
+                  We discuss custom firmware, POS terminals and thermal receipt
+                  printers, and quote 3D-printed prototypes, enclosures and
+                  parts from your requirements.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
         <Approach />
         <ContactSection context={context} />
       </>
@@ -1100,32 +1137,48 @@ function App() {
         />
         <section className="section">
           <article className="container policy">
-            <p className="eyebrow">WEBSITE REVIEW VERSION · 29 NOVEMBER 2026</p>
+            <p className="eyebrow">UPDATED · 4 DECEMBER 2026</p>
             <h2>Enquiries</h2>
             <p>
               When you send an enquiry, we collect your name, email address,
               phone number, country code and requirement so Ideastone
               Technologies can respond. We also record the service you selected,
-              source page, referring website, campaign information where
-              provided, device category, submission time and enquiry reference.
+              source page, device category and enquiry reference.
             </p>
             <h2>Storage and follow-up</h2>
-            <p>
-              Enquiry records are saved in a private database. Team
-              notifications and customer acknowledgements are queued after the
-              record is saved. Access is limited to authorised operators. We use
-              your enquiry to respond, clarify your requirements and discuss
-              relevant work.
-            </p>
+            {import.meta.env.VITE_FORM_ENDPOINT ? (
+              <p>
+                On this static website, the form sends your enquiry to
+                FormSubmit for email delivery to info@ideastone.in. The website
+                does not save it in an Ideastone database. We use the enquiry to
+                respond and discuss relevant work.
+              </p>
+            ) : (
+              <p>
+                Enquiry records are saved in a private database. Team
+                notifications and customer acknowledgements are queued after the
+                record is saved. Access is limited to authorised operators. We
+                use your enquiry to respond and discuss relevant work.
+              </p>
+            )}
             <h2>Optional measurement</h2>
-            <p>
-              Optional first-party measurement is off by default. If you allow
-              it, we record page paths, selected service, device category, an
-              anonymous session identifier and events such as starting a form or
-              submitting an enquiry. We do not send names, email addresses,
-              phone numbers or requirement text to analytics. No third-party
-              analytics service is installed.
-            </p>
+            {import.meta.env.VITE_FORM_ENDPOINT ? (
+              <p>
+                Visitor measurement events are not collected on the current
+                static hosting. The cookie remembers your preference, but
+                allowing measurement does not turn on analytics here. No
+                third-party analytics service is installed.
+              </p>
+            ) : (
+              <p>
+                Optional first-party measurement is off by default. If you allow
+                it, we record page paths, selected service, device category, an
+                anonymous session identifier and events such as starting a form
+                or submitting an enquiry. We do not send names, email addresses,
+                phone numbers or requirement text to analytics. No third-party
+                analytics service is installed.
+              </p>
+            )}
             <button className="text-link" onClick={() => setPrivacy(true)}>
               Manage measurement preferences <Arrow />
             </button>
@@ -1134,17 +1187,17 @@ function App() {
               Contact <a href="mailto:info@ideastone.in">info@ideastone.in</a>{" "}
               for questions about your information, to request a correction or
               deletion, or to stop further contact. Enquiry information is kept
-              for responding to your request and necessary business records. The
-              final operational retention schedule and hosting-provider details
-              will be confirmed before public launch.
+              for responding to your request and necessary business records.
             </p>
             <h2>Cookies and browser storage</h2>
             <p>
               A first-party cookie remembers your measurement choice for up to
-              180 days. You can change your choice through Privacy choices. When
-              measurement is enabled, an anonymous identifier is kept in your
-              tab’s session storage. Campaign context used for enquiries is also
-              kept in the current tab.
+              180 days. You can change your choice through Privacy choices.
+              {import.meta.env.VITE_FORM_ENDPOINT
+                ? " No analytics identifier is created on the current static hosting."
+                : " When measurement is enabled, an anonymous identifier is kept in your tab’s session storage."}
+              Campaign context used for enquiries is also kept in the current
+              tab.
             </p>
             <h2>Contact</h2>
             <p>
@@ -1353,9 +1406,9 @@ function App() {
         <span className="eyebrow">YOUR CHOICE</span>
         <h2>Optional website measurement</h2>
         <p>
-          Help us understand which pages are useful and where the enquiry form
-          could work better. We measure page and form events without collecting
-          your contact details in analytics.
+          {import.meta.env.VITE_FORM_ENDPOINT
+            ? "Visitor measurement is not active on this static website. Your preference is remembered for future configuration."
+            : "Help us understand which pages are useful and where the enquiry form could work better. We measure page and form events without collecting your contact details in analytics."}
         </p>
         <p>
           Currently:{" "}
@@ -1380,10 +1433,18 @@ function App() {
     </>
   );
 }
-const root = createRoot(document.getElementById("root"));
-if (/^\/solutions(?:\/|$)/.test(location.pathname)) {
-  // Make the incoming service icon available for the first navigation snapshot.
-  flushSync(() => root.render(<App />));
-} else {
-  root.render(<App />);
+export { App };
+if (typeof document !== "undefined") {
+  const element = document.getElementById("root");
+  if (element.hasChildNodes()) {
+    hydrateRoot(element, <App />);
+  } else {
+    const root = createRoot(element);
+    if (/^\/solutions(?:\/|$)/.test(location.pathname)) {
+      // Make the incoming service icon available for the first navigation snapshot.
+      flushSync(() => root.render(<App />));
+    } else {
+      root.render(<App />);
+    }
+  }
 }

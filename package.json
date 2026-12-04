@@ -14,7 +14,8 @@
     "leads": "node scripts/leads.mjs",
     "test:browser": "node scripts/browser-check.mjs",
     "format": "prettier --write src lib scripts tests server.mjs vite.config.js index.html package.json",
-    "build:static": "vite build && node scripts/build-static.mjs"
+    "build:static": "vite build && node scripts/build-static.mjs",
+    "check:seo": "node scripts/check-static-seo.mjs"
   },
   "dependencies": {
     "nodemailer": "10.6.1",
