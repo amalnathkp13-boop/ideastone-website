@@ -292,7 +292,7 @@ function render(path, meta, html) {
   const url = origin + path;
   const head = [
     `<meta name="robots" content="${indexing ? "index,follow,max-snippet:-1,max-image-preview:large" : "noindex,nofollow"}"/>`,
-    `<link rel="icon" type="image/svg+xml" href="/favicon.svg"/>`,
+    `<link rel="icon" type="image/svg+xml" href="/favicon.svg"/><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"/><link rel="icon" type="image/x-icon" href="/favicon.ico"/><link rel="apple-touch-icon" href="/favicon-96.png"/>`,
     `<link rel="canonical" href="${escape(url)}"/>`,
     `<link rel="alternate" type="text/markdown" title="Plain-text version" href="${origin}${mdFor(path)}"/>`,
     `<link rel="alternate" type="text/plain" title="LLM summary" href="${origin}/llms.txt"/>`,
@@ -387,7 +387,7 @@ const contactLine = `Ideastone Technologies · info@ideastone.in · +91 73396 76
 await rm(dist, { recursive: true, force: true });
 await cp(site, dist, { recursive: true });
 await rm(join(dist, "services.html"));
-await cp(join(root, "public", "favicon.svg"), join(dist, "favicon.svg"));
+for (const f of ["favicon.svg", "favicon-96.png", "favicon.ico"]) await cp(join(root, "public", f), join(dist, f));
 await cp(join(root, "public", "assets", "ideastone-logo.jpg"), join(dist, "assets", "ideastone-logo.jpg"));
 
 const markdown = {};
@@ -412,7 +412,7 @@ await writeFile(
 `),
   )
     .replace(/<title>[\s\S]*?<\/title>/, "<title>Page not found — Ideastone Technologies</title>")
-    .replace("</head>", '<meta name="robots" content="noindex,nofollow"/>\n<link rel="icon" type="image/svg+xml" href="/favicon.svg"/>\n</head>'),
+    .replace("</head>", '<meta name="robots" content="noindex,nofollow"/>\n<link rel="icon" type="image/svg+xml" href="/favicon.svg"/><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"/><link rel="icon" type="image/x-icon" href="/favicon.ico"/><link rel="apple-touch-icon" href="/favicon-96.png"/>\n</head>'),
 );
 await writeFile(join(dist, "CNAME"), new URL(origin).hostname + "\n");
 await writeFile(join(dist, ".nojekyll"), "");
