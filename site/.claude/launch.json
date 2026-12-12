@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "ideastone-site", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "5178", "--directory", "/Users/vishnu/ideastone-site"], "port": 5178 }
+  ]
+}

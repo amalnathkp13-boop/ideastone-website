@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact us | Ideastone Technologies</title>
+<meta name="description" content="Ideastone Technologies builds business software, AI automation, custom firmware, POS hardware and 3D-printed parts for businesses.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<header class="nav" id="top">
+  <a class="nav__logo" href="index.html" aria-label="Ideastone Technologies home">
+    <img src="assets/ideastone-logo.png" alt="Ideastone Technologies" width="153" height="53">
+  </a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="about.html">About us</a>
+    <a href="services.html">What we do</a>
+    <a href="products.html">Our products</a>
+    <a href="industries.html">Industries</a>
+    <a href="approach.html">Approach</a>
+  </nav>
+  <a class="btn btn--light nav__cta" href="#contact">Discuss your project</a>
+  <button class="nav__menu" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
+</header>
+
+<div class="sheet" id="sheet" hidden>
+  <nav aria-label="Mobile">
+    <a href="about.html">About us</a>
+    <a href="services.html">What we do</a>
+    <a href="products.html">Our products</a>
+    <a href="industries.html">Industries</a>
+    <a href="approach.html">Approach</a>
+    <a href="#contact">Contact us</a>
+  </nav>
+</div>
+
+<main id="main">
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <p class="meta mono">Let&rsquo;s build what&rsquo;s next</p>
+      <h1 class="contact__title" id="contact-title">Your next step starts with a conversation.</h1>
+      <p class="contact__lede">Have a challenge to solve or an idea to explore? Tell us what you have in mind.</p>
+      <div class="glslot" data-gl="chat" data-gl-track="[data-gl=chat]" aria-hidden="true"></div>
+      <div class="contact__layout">
+        <div>
+          <div class="contact__grid">
+            <a class="contact__item" href="mailto:info@ideastone.in"><span class="mono muted">Email us</span><span class="contact__value">info@ideastone.in</span></a>
+            <a class="contact__item" href="tel:+917339676107"><span class="mono muted">Call us</span><span class="contact__value">+91 73396 76107</span></a>
+          </div>
+          <p class="contact__note">A real requirement. A human response.</p>
+          <div class="glslot glslot--flow" data-gl="mail" data-gl-track="[data-gl=mail]" aria-hidden="true"></div>
+        </div>
+
+        <form class="enquiry" id="enquiry" novalidate aria-labelledby="enquiry-title">
+          <h3 class="enquiry__title" id="enquiry-title">Tell us what you have in mind</h3>
+          <div class="enquiry__meter field--wide" aria-hidden="true"><span></span><span></span><span></span><span></span><em>0 of 4 filled</em></div>
+          <label class="field">
+            <span>Full name</span>
+            <input name="name" autocomplete="name" maxlength="100" required aria-describedby="name-err">
+            <small class="field__err" id="name-err"></small>
+          </label>
+          <label class="field">
+            <span>Email address</span>
+            <input name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@company.com" required aria-describedby="email-err">
+            <small class="field__err" id="email-err"></small>
+          </label>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <div class="phone">
+              <select name="countryCode" autocomplete="tel-country-code" aria-label="Phone country code">
+                <option value="+91">IN +91</option><option value="+1">US/CA +1</option><option value="+44">UK +44</option>
+                <option value="+61">AU +61</option><option value="+971">AE +971</option><option value="+65">SG +65</option>
+                <option value="+60">MY +60</option><option value="+49">DE +49</option><option value="+33">FR +33</option>
+                <option value="+81">JP +81</option><option value="+94">LK +94</option><option value="+966">SA +966</option>
+                <option value="">Other</option>
+              </select>
+              <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="24" required aria-describedby="phone-err">
+            </div>
+            <small class="field__err" id="phone-err"></small>
+          </div>
+          <label class="field">
+            <span>Let&rsquo;s talk about</span>
+            <select name="topic">
+              <option>General enquiry</option>
+              <option>IdeaERP</option><option>CRM</option><option>Custom software</option><option>Process automation</option>
+              <option>Web applications</option><option>Technology consulting</option>
+              <option>AI automation</option><option>AI voice call automation</option>
+              <option>Custom firmware</option><option>POS hardware &amp; terminals</option><option>Thermal receipt printers</option>
+              <option>3D printing</option>
+            </select>
+          </label>
+          <label class="field field--wide">
+            <span>Describe your requirement</span>
+            <small class="field__hint" id="req-hint" hidden></small>
+            <textarea name="requirement" rows="5" maxlength="4000" required aria-describedby="req-hint req-err req-count"></textarea>
+            <span class="field__row"><small class="field__err" id="req-err"></small><small class="mono muted" id="req-count">0 / 4,000</small></span>
+          </label>
+          <div class="enquiry__foot field--wide">
+            <p class="muted">We&rsquo;ll use these details to respond to your enquiry. Read our <a class="inline" href="privacy.html">Privacy Policy</a>. All four fields are required.</p>
+            <button class="btn btn--light" type="submit">Send enquiry</button>
+          </div>
+          <input name="companyWebsite" tabindex="-1" autocomplete="off" hidden>
+          <p class="enquiry__status field--wide" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq__grid">
+      <div class="faq__intro">
+        <p class="meta mono">Frequently asked questions</p>
+        <h2 class="h2" id="faq-title">Questions, answered.</h2>
+        <p>Quick answers about what we do and how we work. Can&rsquo;t find yours? <a class="inline" href="#contact">Ask us directly.</a></p>
+        <div class="glslot glslot--flow" data-gl="ask" data-gl-track="[data-gl=ask]" aria-hidden="true"></div>
+      </div>
+      <div class="faq__list">
+        <details><summary>What does Ideastone Technologies do?</summary><p>Ideastone Technologies helps businesses with software, AI and hardware. We offer ERP &amp; business software, CRM solutions, custom software, process automation, web applications and technology consulting; AI services such as AI-driven software, AI automation, AI-enabled apps and AI voice call automation; and custom firmware, 3D printing, POS hardware &amp; terminals and thermal receipt printers.</p></details>
+        <details><summary>What is IdeaERP?</summary><p>IdeaERP is Ideastone&rsquo;s business software for connecting operations. It brings teams, current tools and processes together so you get a clearer view of your business. We discuss business fit, integrations with your current systems, implementation, training and support, and price it on the confirmed scope.</p></details>
+        <details><summary>Does Ideastone offer a CRM?</summary><p>Yes. Ideastone&rsquo;s CRM organises enquiries, customer conversations and follow-ups so the next step is not missed. We start from how your team receives enquiries and follows up, then agree the workflow, information and integrations you need, with pricing based on confirmed scope.</p></details>
+        <details><summary>Can Ideastone automate phone calls with AI?</summary><p>Yes. Our AI voice call automation uses AI voice agents to handle routine phone conversations, capture details and hand off calls that need a person. We first define which conversations the agent should handle, what information it needs and when it should pass a call to your team.</p></details>
+        <details><summary>Does Ideastone supply POS hardware and thermal receipt printers?</summary><p>Yes. We discuss point-of-sale (POS) terminals, checkout hardware and thermal receipt printers that fit your billing software and counter setup. Share what runs at your counter today, your paper width, connection type and quantity, and we will suggest a compatible option and confirm availability.</p></details>
+        <details><summary>Does Ideastone offer 3D printing and custom firmware?</summary><p>Yes. We quote 3D-printed prototypes, enclosures and parts based on what the part needs to do. For devices, we develop custom firmware around your board, peripherals and required behaviour, with a development and test plan built on those requirements.</p></details>
+        <details><summary>Which industries does Ideastone work with?</summary><p>We work with manufacturing, retail and distribution, education and professional services. Typical conversations cover production planning and inventory, stock-to-customer flows, campus administration for institutions, and managing enquiries, projects and follow-ups.</p></details>
+        <details><summary>How does an Ideastone project work?</summary><p>Every project follows six steps: understand the problem and what success looks like, design the workflow and scope, build in focused stages with your feedback, test against agreed requirements, deploy with a planned rollout and handover, then support and improve as your needs evolve.</p></details>
+        <details><summary>How do I contact Ideastone Technologies?</summary><p>Email info@ideastone.in, call +91 73396 76107, or send your requirement through the enquiry form below. No account or registration is needed; tell us a little about yourself and what you need, and a person will respond.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot theme-dark">
+  <div class="wrap foot__row">
+    <img src="assets/ideastone-logo-light.png" alt="Ideastone Technologies" width="122" height="42" loading="lazy">
+    <nav aria-label="Footer">
+      <a href="services.html">What we do</a>
+      <a href="products.html">Our products</a>
+      <a href="industries.html">Industries</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+    <p class="mono muted">&copy; Ideastone Technologies</p>
+  </div>
+</footer>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script type="module" src="scene.js"></script>
+<script src="main.js" defer></script>
+</body>
+</html>

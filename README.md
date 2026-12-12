@@ -138,3 +138,32 @@ Tests are automated evidence, not a replacement for physical-device and assistiv
 - `scripts/browser-check.mjs`, `tests/`: isolated checks.
 - Logo: supplied by Ideastone Technologies. Manrope: SIL Open Font License in `public/assets/FONT-LICENSE.txt`.
 - The homepage review used Damir Sokolovsky’s Unslop skill at repository revision `620163e` (CC BY 4.0). It informed the restrained palette, workflow drawings and purposeful motion. [Unslop](https://github.com/heydamir/unslop)
+
+## Static site (what GitHub Pages serves)
+
+`www.ideastone.in` is served by GitHub Pages from `dist/`, built by `scripts/build-static.mjs`
+(see `.github/workflows/pages.yml`). The pages are hand-written HTML, CSS and JavaScript in
+`site/`, with GSAP for scroll motion and Three.js for the 3D diamond. The script adds the shared
+content from `lib/` (services, FAQs, page titles) and writes one page per route.
+
+```sh
+APP_ORIGIN=https://www.ideastone.in PUBLIC_INDEXING=true node scripts/build-static.mjs
+```
+
+- `site/*.html` are the main pages. Service, product, innovation and privacy pages are generated
+  from `lib/services.mjs` and `lib/pages.mjs` with the same header and footer.
+- Links inside `site/` are relative so the folder opens directly in a browser. The build turns
+  them into clean root URLs (`/about`, `/solutions/3d-printing`).
+- With `VITE_FORM_ENDPOINT` set, the enquiry form posts to that endpoint. Without it, the form
+  opens the visitor's mail app.
+
+### Search and AI answer engines
+
+- Every page carries its text in the HTML, so crawlers that do not run JavaScript read all of it.
+- Every page has a plain-text Markdown twin at the same address with `.md` added
+  (`/about.md`, `/solutions/3d-printing.md`), linked from the page head.
+- `llms.txt` lists the Markdown twins. `llms-full.txt` holds the whole site in one text file.
+- Each page has JSON-LD structured data, and a visible FAQ wherever it has FAQ structured data.
+- The Markdown twins hold the same text people see. Do not serve AI agents different content.
+
+The React app in `src/` and the Node server are the previous site and are no longer deployed.

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About us | Ideastone Technologies</title>
+<meta name="description" content="Ideastone Technologies builds business software, AI automation, custom firmware, POS hardware and 3D-printed parts for businesses.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<header class="nav" id="top">
+  <a class="nav__logo" href="index.html" aria-label="Ideastone Technologies home">
+    <img src="assets/ideastone-logo.png" alt="Ideastone Technologies" width="153" height="53">
+  </a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="about.html" aria-current="page">About us</a>
+    <a href="services.html">What we do</a>
+    <a href="products.html">Our products</a>
+    <a href="industries.html">Industries</a>
+    <a href="approach.html">Approach</a>
+  </nav>
+  <a class="btn btn--light nav__cta" href="contact.html">Discuss your project</a>
+  <button class="nav__menu" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
+</header>
+
+<div class="sheet" id="sheet" hidden>
+  <nav aria-label="Mobile">
+    <a href="about.html" aria-current="page">About us</a>
+    <a href="services.html">What we do</a>
+    <a href="products.html">Our products</a>
+    <a href="industries.html">Industries</a>
+    <a href="approach.html">Approach</a>
+    <a href="contact.html">Contact us</a>
+  </nav>
+</div>
+
+<main id="main">
+
+  <section class="industries" aria-labelledby="about-h">
+    <div class="wrap">
+      <p class="meta mono">About us</p>
+      <h1 class="h2" id="about-h">Ideas need direction. Businesses need impact.</h1>
+      <p class="industries__lede">We&rsquo;re Ideastone Technologies. Our focus is on making technology useful, understandable and relevant to the business it serves.</p>
+      <div class="glslot" data-gl="aim" data-gl-track="[data-gl=aim]" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <ul class="assure wrap">
+    <li><span class="diamond"></span><span>Trusted by <span data-count="50">50</span>+ clients</span></li>
+    <li><span class="diamond"></span>A person responds to every enquiry</li>
+    <li><span class="diamond"></span>Six clear steps, from understanding to support</li>
+  </ul>
+
+  <section class="statement" aria-labelledby="persp-title">
+    <div class="wrap">
+      <p class="meta mono">Our perspective</p>
+      <div class="glslot" data-gl="trio" data-gl-track="[data-gl=trio]" aria-hidden="true"></div>
+      <h2 class="statement__text" id="persp-title" data-words>Start with the business. Build with purpose. Move forward together.</h2>
+      <div class="statement__body">
+        <p>Every business has its own way of working. We start by understanding yours: the people, the processes, and the challenge that needs solving. That understanding gives the technology a clear job to do.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="approach" aria-labelledby="guide-title">
+    <div class="approach__pin">
+      <div class="wrap approach__grid">
+        <div class="approach__intro">
+          <p class="meta mono">What guides the work</p>
+          <h2 class="h2" id="guide-title">Clear thinking. Considered delivery.</h2>
+          <div class="glslot glslot--flow" data-gl="stack" data-gl-track=".steps__list" aria-hidden="true"></div>
+          <a class="link" href="approach.html">Our approach</a>
+        </div>
+        <div class="steps">
+          <div class="steps__rail" aria-hidden="true"><span class="steps__fill"></span><span class="steps__mark"></span></div>
+          <ol class="steps__list">
+            <li><span class="mono">01</span><h3>Clarity first</h3><p>The problem, scope and next step should be easy to understand.</p></li>
+            <li><span class="mono">02</span><h3>Purpose in every decision</h3><p>Choose technology because it helps the business do something useful.</p></li>
+            <li><span class="mono">03</span><h3>Partnership throughout</h3><p>Keep conversations open, make trade-offs visible and agree on what comes next.</p></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact cta" aria-labelledby="cta-title">
+    <div class="wrap">
+      <p class="meta mono">Let&rsquo;s build what&rsquo;s next</p>
+      <h2 class="contact__title" id="cta-title">Your next step starts with a conversation.</h2>
+      <p class="contact__lede">Have a challenge to solve or an idea to explore? Tell us what you have in mind.</p>
+      <a class="btn btn--light cta__btn" href="contact.html">Discuss your project</a>
+      <div class="glslot" data-gl="mail" data-gl-track="[data-gl=mail]" aria-hidden="true"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot theme-dark">
+  <div class="wrap foot__row">
+    <img src="assets/ideastone-logo-light.png" alt="Ideastone Technologies" width="122" height="42" loading="lazy">
+    <nav aria-label="Footer">
+      <a href="services.html">What we do</a>
+      <a href="products.html">Our products</a>
+      <a href="industries.html">Industries</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+    <p class="mono muted">&copy; Ideastone Technologies</p>
+  </div>
+</footer>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script type="module" src="scene.js"></script>
+<script src="main.js" defer></script>
+</body>
+</html>
